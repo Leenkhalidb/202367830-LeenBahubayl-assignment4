@@ -1,0 +1,16 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
+
+# Dependencies (if any tools are added later)
+node_modules/
+
+# AI evidence must be submitted on Blackboard, NOT committed
+*.zip
+ai-evidence/
+conversations/
+artifacts/
