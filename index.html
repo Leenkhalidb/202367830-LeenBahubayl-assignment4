@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leen Bahubayl | Portfolio</title>
+  <meta name="description" content="Portfolio of Leen Bahubayl – Software Engineering student at KFUPM. Projects, skills, GitHub activity and contact.">
+  <meta name="author" content="Leen Bahubayl">
+  <meta name="theme-color" content="#4974ff">
+  <!-- Open Graph: how the link looks when shared on WhatsApp, LinkedIn, etc. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Leen Bahubayl | Portfolio">
+  <meta property="og:description" content="Software Engineering student at KFUPM building fast, accessible web applications.">
+  <link rel="icon" href="assets/images/profile.svg" type="image/svg+xml">
+  <!-- Opens the connection to the GitHub API early so the first request is faster -->
+  <link rel="preconnect" href="https://api.github.com" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Apply the saved (or system) theme before the page paints, to avoid a "flash" of the wrong theme -->
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = JSON.parse(localStorage.getItem('theme')); } catch (e) { /* storage blocked */ }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <!-- defer: download in parallel, run after the HTML is parsed (does not block rendering) -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#about">LB<span>.</span></a>
+
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#github">GitHub</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <p class="visit-timer" title="How long you have been on this site">
+          <span aria-hidden="true">⏱</span>
+          <span class="visually-hidden">Time on site:</span>
+          <span id="visit-time">0:00</span>
+        </p>
+        <button id="palette-open" class="palette-trigger" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /">
+          <span aria-hidden="true">⌘</span>
+          <span class="palette-trigger-text">Search</span>
+          <kbd id="palette-shortcut">Ctrl K</kbd>
+        </button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Dark mode" aria-pressed="false">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <noscript>
+    <p class="noscript">This site works best with JavaScript enabled – projects, GitHub data and the contact form need it.</p>
+  </noscript>
+
+  <main id="main">
+    <!-- ========== About + visitor name ========== -->
+    <section id="about" class="section hero">
+      <div class="container hero-inner">
+        <img class="avatar" src="assets/images/profile.svg" alt="Profile picture placeholder" width="160" height="160">
+        <div>
+          <h1>Hi <span id="greeting-name">there</span>, I'm Leen Bahubayl.</h1>
+          <p class="lead">Software Engineering student at KFUPM who enjoys building fast, accessible web applications.</p>
+
+          <form id="name-form" class="inline-form" novalidate>
+            <label for="visitor-name">What is your name?</label>
+            <div class="inline-row">
+              <input id="visitor-name" name="visitorName" type="text" maxlength="30" autocomplete="given-name" placeholder="Your name" aria-describedby="name-form-error">
+              <button type="submit" class="btn">Save</button>
+            </div>
+            <p id="name-form-error" class="field-error" aria-live="polite"></p>
+          </form>
+
+          <p id="welcome-back" class="welcome" hidden>
+            Nice to see you! <button type="button" id="forget-name" class="link-btn">Not you?</button>
+          </p>
+
+          <p class="hint">Tip: press <kbd>Ctrl</kbd> + <kbd>K</kbd> (or <kbd>/</kbd>) to jump anywhere on this site.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Skills (generated from project tags) ========== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2>Skills</h2>
+        <p class="muted">Every skill is counted from the projects below. Click one to see where I used it.</p>
+        <ul id="skill-list" class="skill-list"></ul>
+      </div>
+    </section>
+
+    <!-- ========== Projects: filter + sort + search ========== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2>Projects</h2>
+
+        <div class="controls">
+          <!-- Category chips are generated from the project data in js/script.js -->
+          <div id="category-filters" class="chip-group" role="group" aria-label="Filter by category"></div>
+
+          <div class="control-row">
+            <div class="control">
+              <label for="level-filter">Level</label>
+              <select id="level-filter">
+                <option value="all">All levels</option>
+                <option value="beginner">Beginner</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="sort-select">Sort by</label>
+              <select id="sort-select">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="name-asc">Name (A–Z)</option>
+                <option value="name-desc">Name (Z–A)</option>
+              </select>
+            </div>
+            <div class="control control-grow">
+              <label for="project-search">Search</label>
+              <input id="project-search" type="search" placeholder="Title or technology, e.g. React">
+            </div>
+          </div>
+        </div>
+
+        <p id="level-message" class="level-message"></p>
+        <p id="project-count" class="muted" aria-live="polite"></p>
+        <ul id="project-list" class="card-grid"></ul>
+        <p id="project-empty" class="empty" hidden>
+          No projects match these filters.
+          <button type="button" id="reset-filters" class="link-btn">Reset filters</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== GitHub API ========== -->
+    <section id="github" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Latest on GitHub</h2>
+          <button type="button" id="github-toggle" class="btn btn-ghost" aria-expanded="true" aria-controls="github-content">Hide</button>
+        </div>
+
+        <div id="github-content">
+          <p id="github-status" class="status" role="status"></p>
+          <button type="button" id="github-retry" class="btn" hidden>Try again</button>
+
+          <div id="language-card" class="lang-card" hidden>
+            <h3>Languages across my repositories</h3>
+            <div id="language-bar" class="lang-bar" role="img"></div>
+            <ul id="language-legend" class="lang-legend"></ul>
+          </div>
+
+          <ul id="repo-list" class="card-grid"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Contact form with validation ========== -->
+    <section id="contact" class="section">
+      <div class="container narrow">
+        <h2>Contact</h2>
+        <p>Want to contact me? Send me a message.</p>
+
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="60" required aria-describedby="contact-name-error">
+            <p id="contact-name-error" class="field-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="100" required aria-describedby="contact-email-error">
+            <p id="contact-email-error" class="field-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="5" maxlength="500" required aria-describedby="contact-message-error message-count"></textarea>
+            <div class="field-foot">
+              <p id="contact-message-error" class="field-error"></p>
+              <p id="message-count" class="muted small">0 / 500</p>
+            </div>
+          </div>
+
+          <button type="submit" id="contact-submit" class="btn" disabled>Send message</button>
+          <p id="contact-success" class="status success" role="status" hidden></p>
+        </form>
+
+        <p class="muted small">This demo form validates your input but does not send real emails.</p>
+
+        <!-- Shown only when CONFIG.email is set in js/script.js -->
+        <p id="direct-email" class="direct-email" hidden>
+          Prefer email? <a id="direct-email-link" href="#contact"></a>
+          <button type="button" id="copy-email" class="btn btn-ghost btn-small">Copy</button>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Leen Bahubayl</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/Leenkhalidb" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="#about">Back to top ↑</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ========== Project details dialog (opened from a card or a #project/... link) ========== -->
+  <dialog id="project-dialog" class="modal" aria-labelledby="project-dialog-title">
+    <div class="modal-body">
+      <button type="button" class="icon-btn modal-close" data-close aria-label="Close project details">✕</button>
+      <p id="project-dialog-meta" class="card-meta"></p>
+      <h2 id="project-dialog-title"></h2>
+      <p id="project-dialog-description"></p>
+      <div id="project-dialog-highlights-wrap">
+        <h3>What it does</h3>
+        <ul id="project-dialog-highlights" class="highlights"></ul>
+      </div>
+      <ul id="project-dialog-tags" class="tags" aria-label="Technologies"></ul>
+      <div id="project-dialog-actions" class="modal-actions"></div>
+    </div>
+  </dialog>
+
+  <!-- ========== Command palette (Ctrl/⌘ + K or /) ========== -->
+  <dialog id="command-palette" class="modal palette" aria-label="Command palette">
+    <div class="palette-search">
+      <label for="palette-input" class="visually-hidden">Type a command</label>
+      <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" autocomplete="off" placeholder="Type a command or a project name…">
+    </div>
+    <ul id="palette-list" class="palette-list" role="listbox" aria-label="Commands"></ul>
+    <p class="palette-hint"><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> run · <kbd>Esc</kbd> close</p>
+  </dialog>
+
+  <!-- Short notifications ("Link copied", ...) are announced to screen readers -->
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+</body>
+</html>
